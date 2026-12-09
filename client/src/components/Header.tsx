@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState, type JSX } from "react";
 import { createPortal } from "react-dom";
+import { useTranslation } from 'react-i18next';
 
 import { useGlobalState, useGlobalStateDispatch } from "../utils/GlobalState";
 import useTheme from "../utils/useTheme";
 import useTitle from "../utils/useTitle";
+import LanguageSwitcher from "./LanguageSwitcher";
 
 import '../assets/css/header.css';
 
@@ -15,6 +17,8 @@ const Header = ({ children }: HeaderProps) => {
     const globalState = useGlobalState();
     const dispatchGlobalState = useGlobalStateDispatch();
 
+    const { t } = useTranslation("common");
+
     const headerMainRef = useRef<HTMLDivElement | null>(null);
     const headerMenuRef = useRef<HTMLDivElement | null>(null);
 
@@ -22,7 +26,7 @@ const Header = ({ children }: HeaderProps) => {
 
     useTheme(globalState.settings?.theme);
 
-    useTitle(globalState.user?.name ? globalState.user.name + "s Kochbuch" : "Kochbuch");
+    useTitle(globalState.user?.name ? t("user_xyzs_kochbuch", {user: globalState.user.name}) : t("kochbuch"));
 
     useEffect(() => {
         dispatchGlobalState({
@@ -41,6 +45,7 @@ const Header = ({ children }: HeaderProps) => {
                         {children}
                     </div>
                     <div className="header__portal-menu">
+                        <LanguageSwitcher />
                         <button type="button" className="menu-button" onClick={() => setMenuOpen(!menuOpen)}></button>
                         <div className="header__portal-menu__items" ref={headerMenuRef} aria-expanded={menuOpen} onClick={() => setMenuOpen(false)}></div>
                     </div>
